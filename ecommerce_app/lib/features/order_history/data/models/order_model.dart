@@ -12,6 +12,7 @@ class OrderModel {
   final String currency;
   final DateTime createdAt;
   final double? deliveryFee;
+  final double discountAmount;
   final String? trackingNumber;
   final String? courierName;
   final DateTime? estimatedDeliveryDate;
@@ -39,6 +40,7 @@ class OrderModel {
     required this.currency,
     required this.createdAt,
     this.deliveryFee,
+    this.discountAmount = 0,
     this.trackingNumber,
     this.courierName,
     this.estimatedDeliveryDate,
@@ -70,6 +72,7 @@ class OrderModel {
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
           DateTime.now(),
       deliveryFee: (json['delivery_fee'] as num?)?.toDouble(),
+      discountAmount: (json['discount_amount'] as num?)?.toDouble() ?? 0,
       trackingNumber: () {
         final t = json['tracking_number']?.toString().trim();
         return t != null && t.isNotEmpty ? t : null;
@@ -169,6 +172,7 @@ class OrderModel {
       currency: currency,
       createdAt: createdAt,
       deliveryFee: deliveryFee,
+      discountAmount: discountAmount,
       trackingNumber: trackingNumber,
       courierName: courierName,
       estimatedDeliveryDate: estimatedDeliveryDate,

@@ -78,9 +78,25 @@ class AdminShellLayout extends StatefulWidget {
     AdminMenuItem(
         label: 'Users', icon: Icons.groups_outlined, route: '/admin/users'),
     AdminMenuItem(
+        label: 'Influencers',
+        icon: Icons.group_add_outlined,
+        route: '/admin/influencers'),
+    AdminMenuItem(
+        label: 'Promotions',
+        icon: Icons.local_offer_outlined,
+        route: '/admin/promotions'),
+    AdminMenuItem(
         label: 'Inventory',
         icon: Icons.warehouse_outlined,
         route: '/admin/inventory'),
+    AdminMenuItem(
+        label: 'Offline Inventory',
+        icon: Icons.storefront_outlined,
+        route: '/admin/offline-inventory'),
+    AdminMenuItem(
+        label: 'Offline Billing',
+        icon: Icons.point_of_sale_outlined,
+        route: '/admin/offline-billing'),
     AdminMenuItem(
         label: 'Notifications',
         icon: Icons.notifications_outlined,
@@ -142,7 +158,7 @@ class _AdminShellLayoutState extends State<AdminShellLayout> {
           ),
         ),
         title: const Text(
-          'ANJANAM ADMIN',
+          'ANJANAM STORE ADMIN',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         bottom: const PreferredSize(

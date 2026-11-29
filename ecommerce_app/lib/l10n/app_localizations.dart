@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'ANJANAM'**
+  /// **'ANJANAM STORE'**
   String get appTitle;
 
   /// No description provided for @chooseLanguage.
@@ -1285,7 +1285,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Using ANJANAM services'**
+  /// **'Using ANJANAM STORE services'**
   String get termsSubtitle;
 
   /// No description provided for @refundPolicy.

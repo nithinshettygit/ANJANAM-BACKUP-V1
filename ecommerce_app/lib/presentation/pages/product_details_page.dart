@@ -23,6 +23,7 @@ import 'package:ecommerce_app/presentation/widgets/product_image_carousel.dart';
 import 'package:ecommerce_app/presentation/widgets/storefront_wishlist_chip.dart';
 import 'package:ecommerce_app/presentation/widgets/product_quantity_stepper.dart';
 import 'package:ecommerce_app/presentation/widgets/web_horizontal_rail_list.dart';
+import 'package:ecommerce_app/presentation/widgets/product_description_markdown.dart';
 import 'package:ecommerce_app/features/product_questions/widgets/product_questions_section.dart';
 import 'package:ecommerce_app/presentation/widgets/product_reviews_section.dart';
 import 'package:ecommerce_app/presentation/widgets/state_widgets.dart';
@@ -159,7 +160,7 @@ class _ProductDetailsPageState extends ConsumerState<ProductDetailsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Explore ANJANAM',
+                      'Explore ANJANAM STORE',
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                             color: AppColors.charcoalBlack,
@@ -249,10 +250,10 @@ class _ProductDetailsPageState extends ConsumerState<ProductDetailsPage> {
             _resolveShareImageUrl(product, sv, displayProduct);
         if (kIsWeb) {
           WebSeo.updateSharePage(
-            title: '${product.title} — ANJANAM',
+            title: '${product.title} — ANJANAM STORE',
             description: product.description.isNotEmpty
                 ? product.description
-                : 'Shop ${product.title} on ANJANAM.',
+                : 'Shop ${product.title} on ANJANAM STORE.',
             path: '/product/${product.id}',
             imageUrl: shareImageUrl,
             ogType: 'product',
@@ -265,7 +266,7 @@ class _ProductDetailsPageState extends ConsumerState<ProductDetailsPage> {
               'image': product.imageUrls,
               'brand': <String, dynamic>{
                 '@type': 'Brand',
-                'name': 'ANJANAM',
+                'name': 'ANJANAM STORE',
               },
               'offers': <String, dynamic>{
                 '@type': 'Offer',
@@ -752,10 +753,7 @@ class _ProductDetailsPageState extends ConsumerState<ProductDetailsPage> {
                     ...titlePriceBlocks(),
                   ],
                   SizedBox(height: useWide ? 24 : 16),
-                  Text(
-                    product.description,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
+                  ProductDescriptionMarkdown(data: product.description),
                   const SizedBox(height: 14),
                   Card(
                     margin: EdgeInsets.zero,

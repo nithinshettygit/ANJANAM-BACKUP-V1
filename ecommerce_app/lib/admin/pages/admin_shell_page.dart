@@ -18,10 +18,14 @@ import 'admin_alerts_page.dart';
 import 'admin_returns_page.dart';
 import 'admin_products_page.dart';
 import 'admin_users_page.dart';
+import 'admin_influencers_page.dart';
+import 'admin_promotions_page.dart';
 import 'admin_videos_page.dart';
 import 'admin_articles_page.dart';
 import 'admin_explore_suggestions_page.dart';
 import 'admin_document_settings_page.dart';
+import 'offline_inventory_page.dart';
+import 'offline_billing_page.dart';
 
 class AdminShellPage extends ConsumerWidget {
   final String currentRoute;
@@ -72,8 +76,16 @@ class AdminShellPage extends ConsumerWidget {
         return const AdminOrdersPage();
       case '/admin/users':
         return const AdminUsersPage();
+      case '/admin/influencers':
+        return const AdminInfluencersPage();
+      case '/admin/promotions':
+        return const AdminPromotionsPage();
       case '/admin/inventory':
         return const AdminInventoryPage();
+      case '/admin/offline-inventory':
+        return const OfflineInventoryPage();
+      case '/admin/offline-billing':
+        return const OfflineBillingPage();
       case '/admin/homepage':
         return const AdminHomepagePage();
       case '/admin/videos':

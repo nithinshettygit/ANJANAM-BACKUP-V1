@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:html' as html;
 
-const _defaultTitle = 'ANJANAM — Shop Online in India';
+const _defaultTitle = 'ANJANAM STORE — Shop Online in India';
 const _defaultDescription =
-    'Shop products, digital articles, videos, books, and music on ANJANAM. Secure checkout with Razorpay.';
+    'Shop products, digital articles, videos, books, and music on ANJANAM STORE. Secure checkout with Razorpay.';
 const _siteOrigin = 'https://anjanam.store';
 const _defaultImage = '$_siteOrigin/icons/Icon-512.png';
 
@@ -81,7 +81,7 @@ void updateSharePage({
   _setMeta('og:image', image, property: true);
   _setMeta('og:url', canonical, property: true);
   _setMeta('og:type', ogType, property: true);
-  _setMeta('og:site_name', 'ANJANAM', property: true);
+  _setMeta('og:site_name', 'ANJANAM STORE', property: true);
   _setMeta('twitter:card', 'summary_large_image');
   _setMeta('twitter:title', safeTitle);
   _setMeta('twitter:description', safeDescription);

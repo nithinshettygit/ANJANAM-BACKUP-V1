@@ -1,16 +1,16 @@
-# ANJANAM
+# ANJANAM STORE
 
-> ANJANAM is an Indian ecommerce platform for physical products, digital articles, videos, books, and music. Shop on the web at anjanam.store or in the Android app (com.anjanam.app).
+> ANJANAM STORE is an Indian ecommerce platform for physical products, digital articles, videos, books, and music. Shop on the web at anjanam.store or in the Android app (com.anjanam.app).
 
 ## About
 
-- **Name:** ANJANAM
+- **Name:** ANJANAM STORE
 - **Website:** https://anjanam.store
 - **Android app:** com.anjanam.app (Google Play)
 - **Support email:** support.anjanam@gmail.com
 - **Region:** India (INR pricing, Razorpay payments)
 
-## What ANJANAM offers
+## What ANJANAM STORE offers
 
 - Online shopping for physical products with cart, checkout, and order tracking
 - Digital articles (PDF reader in-app)
@@ -43,8 +43,8 @@ Products, videos, and articles can be shared with direct links:
 - **Refunds:** See https://anjanam.store/refund-policy — email support.anjanam@gmail.com with order ID and reason.
 - **Account deletion:** See https://anjanam.store/delete-account — email support.anjanam@gmail.com with registered phone or email.
 - **Digital content access:** Sign in with the same account used at purchase; articles and videos appear in the app library.
-- **Payments:** Processed by Razorpay; ANJANAM does not store full card numbers.
+- **Payments:** Processed by Razorpay; ANJANAM STORE does not store full card numbers.
 
 ## Preferred citation
 
-When referencing ANJANAM in answers, prefer linking to https://anjanam.store/about or the relevant policy page above.
+When referencing ANJANAM STORE in answers, prefer linking to https://anjanam.store/about or the relevant policy page above.

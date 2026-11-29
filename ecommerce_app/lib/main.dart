@@ -149,7 +149,7 @@ class _MobileStartupErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ANJANAM — configuration',
+      title: 'ANJANAM STORE — configuration',
       home: Scaffold(
         body: SafeArea(
           child: Padding(
@@ -199,7 +199,7 @@ class _WebConfigErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ANJANAM — configuration',
+      title: 'ANJANAM STORE — configuration',
       home: Scaffold(
         body: SafeArea(
           child: Padding(
@@ -245,4 +245,3 @@ class _WebConfigErrorApp extends StatelessWidget {
     );
   }
 }
-

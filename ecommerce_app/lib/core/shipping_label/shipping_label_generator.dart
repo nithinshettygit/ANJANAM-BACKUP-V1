@@ -16,7 +16,7 @@ class ShippingLabelGenerator {
     marginAll: 6,
   );
 
-  static const String _brandName = 'Anjanam';
+  static const String _brandName = 'ANJANAM STORE';
 
   Future<Uint8List> generateLabelPdf(ShippingLabelData data) async {
     final doc = pw.Document();
@@ -283,7 +283,7 @@ class ShippingLabelGenerator {
           ),
           pw.SizedBox(height: 2),
           pw.Text(
-            'Anjanam Order Reference (not a carrier barcode)',
+            'ANJANAM STORE Order Reference (not a carrier barcode)',
             style: const pw.TextStyle(fontSize: 6.5),
             textAlign: pw.TextAlign.center,
           ),

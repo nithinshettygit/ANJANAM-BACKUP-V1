@@ -95,10 +95,10 @@ class ArticleDetailPage extends ConsumerWidget {
         data: (article) {
           if (kIsWeb && article != null) {
             WebSeo.updateSharePage(
-              title: '${article.title} — ANJANAM',
+              title: '${article.title} — ANJANAM STORE',
               description: article.description.isNotEmpty
                   ? article.description
-                  : 'Read ${article.title} on ANJANAM.',
+                  : 'Read ${article.title} on ANJANAM STORE.',
               path: '/article/${article.id}',
               imageUrl: article.coverImageUrl,
               ogType: 'article',

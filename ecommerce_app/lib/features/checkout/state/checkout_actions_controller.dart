@@ -23,6 +23,7 @@ class CheckoutActionsController extends AsyncNotifier<Order?> {
     String? buyNowProductId,
     String? buyNowVariantId,
     int buyNowQuantity = 1,
+    String? promotionCode,
   }) async {
     state = const AsyncLoading();
     try {
@@ -31,6 +32,7 @@ class CheckoutActionsController extends AsyncNotifier<Order?> {
         buyNowProductId: buyNowProductId,
         buyNowVariantId: buyNowVariantId,
         buyNowQuantity: buyNowQuantity,
+        promotionCode: promotionCode,
       );
       state = AsyncData(result);
       return result;

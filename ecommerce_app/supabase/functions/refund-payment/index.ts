@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
     const { data: order, error: orderErr } = await supabase
       .from("orders")
       .select(
-        "id, user_id, status, payment_method, payment_status, razorpay_payment_id, delivery_fee, refund_status, refund_amount, refund_id",
+        "id, user_id, status, payment_method, payment_status, razorpay_payment_id, delivery_fee, discount_amount, refund_status, refund_amount, refund_id",
       )
       .eq("id", orderId)
       .single();
@@ -158,7 +158,7 @@ Deno.serve(async (req) => {
       subtotal += price * qty;
     }
     const deliveryFee = Number(order.delivery_fee ?? 0);
-    const computedPaise = Math.round((subtotal + deliveryFee) * 100);
+    const computedPaise = Math.round((subtotal - Number(order.discount_amount ?? 0) + deliveryFee) * 100);
     const requestedAmount = toPositiveIntOrNull(body["refund_amount"]);
     const dbRefundAmount = toPositiveIntOrNull(order.refund_amount);
     const refundAmount = requestedAmount ?? dbRefundAmount ?? computedPaise;

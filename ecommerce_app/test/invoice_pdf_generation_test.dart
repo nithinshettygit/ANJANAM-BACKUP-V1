@@ -37,7 +37,9 @@ void main() {
       ],
       currency: 'INR',
       createdAt: DateTime.utc(2026, 9, 12),
+      discountAmount: 100,
     );
+    expect(order.grandTotal, 1080);
 
     const shipping = OrderShippingInfo(
       fullName: 'ನಿತಿನ್',
@@ -61,7 +63,7 @@ void main() {
       order.items,
       shipping: shipping,
       settingsOverride: const DocumentSettings(
-        sellerLegalName: 'Anjanam',
+        sellerLegalName: 'Anjanam Store',
         sellerAddress:
             'Anjanam Warehouse\\nMUGU, Kasaragod\\nKerala, India 671321',
         sellerPhone: '+91 81291 07108',
@@ -85,7 +87,7 @@ void main() {
       InvoicePdfInput(order: order, items: order.items, shipping: shipping),
     ],
         settingsOverride: const DocumentSettings(
-          sellerLegalName: 'Anjanam',
+          sellerLegalName: 'Anjanam Store',
           sellerAddress:
               'Anjanam Warehouse\\nMUGU, Kasaragod\\nKerala, India 671321',
           sellerPhone: '+91 81291 07108',

@@ -231,7 +231,7 @@ class RazorpayService {
 
     final options = <String, dynamic>{
       'key': _keyId,
-      'name': 'ANJANAM',
+      'name': 'ANJANAM STORE',
       'description': 'Spiritual Products Order',
       'currency': 'INR',
       'amount': amountPaise,

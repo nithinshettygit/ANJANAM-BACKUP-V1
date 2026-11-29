@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "ANJANAM",
+  "appTitle": "ANJANAM STORE",
   "chooseLanguage": "Choose language",
   "language": "Language",
   "english": "English",
@@ -197,7 +197,7 @@
   ,"privacyPolicy": "Privacy Policy"
   ,"privacyDataSubtitle": "How we collect and use data"
   ,"termsConditions": "Terms & Conditions"
-  ,"termsSubtitle": "Using ANJANAM services"
+  ,"termsSubtitle": "Using ANJANAM STORE services"
   ,"refundPolicy": "Refund Policy"
   ,"refundSubtitle": "Returns and refunds"
   ,"supportLabel": "Support"

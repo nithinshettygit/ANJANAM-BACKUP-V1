@@ -31,7 +31,7 @@ class InvoicePdfInput {
 class InvoiceGenerator {
   InvoiceGenerator();
 
-  static const String _brandName = 'Anjanam';
+  static const String _brandName = 'ANJANAM STORE';
   static const String _brandTagline = 'Commercial invoice';
   static const int _maxInvoiceItemRows = 8;
 
@@ -460,7 +460,7 @@ class InvoiceGenerator {
 
   pw.Widget _summaryRows(Order order) {
     final subtotal = order.subtotal;
-    const discount = 0.0;
+    final discount = order.discountAmount;
     final shipping = order.deliveryFee ?? 0.0;
     final total = order.grandTotal;
     final taxableSubtotal = order.items.fold<double>(

@@ -144,7 +144,7 @@ Deno.serve(async (req) => {
 
     const { data: order, error: orderErr } = await supabase
       .from("orders")
-      .select("id, user_id, payment_method, payment_status, currency, delivery_fee, razorpay_order_id")
+      .select("id, user_id, payment_method, payment_status, currency, delivery_fee, discount_amount, razorpay_order_id")
       .eq("id", orderId)
       .single();
     if (orderErr || !order) return json(404, { error: "order_not_found" });
@@ -177,7 +177,7 @@ Deno.serve(async (req) => {
       subtotal += price * qty;
     }
     const deliveryFee = Number(order.delivery_fee ?? 0);
-    const amountPaise = Math.round((subtotal + deliveryFee) * 100);
+    const amountPaise = Math.round((subtotal - Number(order.discount_amount ?? 0) + deliveryFee) * 100);
     if (!(amountPaise >= 100)) {
       return json(400, { error: "invalid_order_amount", detail: "minimum_one_inr" });
     }

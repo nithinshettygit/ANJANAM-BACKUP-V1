@@ -23,6 +23,8 @@ import 'package:ecommerce_app/features/catalog/domain/entities/product_delivery_
 import 'package:ecommerce_app/features/checkout/state/order_payment_provider.dart';
 import 'package:ecommerce_app/features/order_history/domain/entities/order.dart';
 import 'package:ecommerce_app/features/order_history/state/order_history_controller.dart';
+import 'package:ecommerce_app/features/promotions/data/services/promotion_service.dart';
+import 'package:ecommerce_app/features/promotions/domain/promotion_rules.dart';
 import 'package:ecommerce_app/l10n/app_localizations.dart';
 import 'package:ecommerce_app/features/product_details/state/product_details_providers.dart';
 import 'package:ecommerce_app/presentation/utils/price_formatter.dart';
@@ -75,11 +77,17 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
   final _cityCtrl = TextEditingController();
   final _stateCtrl = TextEditingController();
   final _postalCtrl = TextEditingController();
+  final _promotionCodeCtrl = TextEditingController();
 
   String? _selectedAddressId;
   bool _saveNewAddress = true;
   bool _checkoutUiSeeded = false;
   bool _showNewAddressForm = false;
+  bool _isCheckingPromotion = false;
+  PromotionValidationResult _promotionState =
+      const PromotionValidationResult.empty();
+  String? _validatedPromotionCode;
+  int _promotionValidationRequestId = 0;
 
   /// Prevents double submit (duplicate orders) for the whole checkout + payment flow.
   bool _checkoutFlowLock = false;
@@ -123,6 +131,7 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     _cityCtrl.dispose();
     _stateCtrl.dispose();
     _postalCtrl.dispose();
+    _promotionCodeCtrl.dispose();
     super.dispose();
   }
 
@@ -144,6 +153,59 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
     _cityCtrl.clear();
     _stateCtrl.clear();
     _postalCtrl.clear();
+  }
+
+  Future<void> _applyPromotion(List<CartItem> items) async {
+    final code = _promotionCodeCtrl.text.trim();
+    final requestId = ++_promotionValidationRequestId;
+    if (code.isEmpty) {
+      setState(() {
+        _promotionState =
+            PromotionValidationResult.invalid('Enter a promotion code.');
+        _validatedPromotionCode = null;
+        _isCheckingPromotion = false;
+      });
+      return;
+    }
+    setState(() {
+      _isCheckingPromotion = true;
+      _promotionState = const PromotionValidationResult.empty();
+      _validatedPromotionCode = null;
+    });
+    try {
+      final service = PromotionService(ref.read(supabaseClientProvider));
+      final result = await service.validateCode(
+        code: code,
+        items: items,
+      );
+      if (!mounted || requestId != _promotionValidationRequestId) return;
+      setState(() {
+        _promotionState = result;
+        _validatedPromotionCode =
+            result.isApplicable ? code.toUpperCase() : null;
+      });
+    } catch (_) {
+      if (!mounted || requestId != _promotionValidationRequestId) return;
+      setState(() {
+        _promotionState = PromotionValidationResult.invalid(
+            'Promotion validation failed. Please try again.');
+      });
+    } finally {
+      if (mounted && requestId == _promotionValidationRequestId) {
+        setState(() {
+          _isCheckingPromotion = false;
+        });
+      }
+    }
+  }
+
+  void _onPromotionCodeChanged(String value) {
+    _promotionValidationRequestId++;
+    setState(() {
+      _promotionState = const PromotionValidationResult.empty();
+      _validatedPromotionCode = null;
+      _isCheckingPromotion = false;
+    });
   }
 
   ShippingDetails? _shippingFromSelection(List<UserAddress> saved) {
@@ -415,6 +477,11 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
             buyNowProductId: widget.buyNowProductId,
             buyNowVariantId: widget.buyNowVariantId,
             buyNowQuantity: widget.buyNowQuantity,
+            promotionCode: _promotionState.isApplicable &&
+                    _validatedPromotionCode ==
+                        _promotionCodeCtrl.text.trim().toUpperCase()
+                ? _validatedPromotionCode
+                : null,
           );
     } catch (e) {
       if (mounted) {
@@ -1353,8 +1420,9 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
         );
       }),
     );
-    const discount = 0.0;
-    final total = subtotal + delivery;
+    final discount =
+        _promotionState.isApplicable ? _promotionState.discountAmount : 0.0;
+    final total = subtotal + delivery - discount;
     final canPlace =
         _canPlaceOrder(items: items, saved: saved, pricingReady: true) &&
             !_checkoutFlowLock;
@@ -1427,6 +1495,45 @@ class _CheckoutPageState extends ConsumerState<CheckoutPage> {
                 ),
               ),
             ),
+            const Divider(),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _promotionCodeCtrl,
+                    decoration: InputDecoration(
+                      hintText: 'Have a promotion code?',
+                      border: const OutlineInputBorder(),
+                      suffixIcon: SizedBox(
+                        width: 96,
+                        child: ElevatedButton(
+                          onPressed: _isCheckingPromotion || paymentLocked
+                              ? null
+                              : () => _applyPromotion(items),
+                          child: const Text('Apply'),
+                        ),
+                      ),
+                    ),
+                    textCapitalization: TextCapitalization.characters,
+                    onChanged: _onPromotionCodeChanged,
+                  ),
+                ),
+              ],
+            ),
+            if (_promotionState.errorMessage != null ||
+                _promotionState.isApplicable) ...[
+              const SizedBox(height: 8),
+              Text(
+                _promotionState.isApplicable
+                    ? '✓ Promotion applied • ${_promotionState.eligibleAmountBeforeDiscount.toStringAsFixed(0)} eligible • ${_promotionState.discountAmount.toStringAsFixed(0)} discount'
+                    : (_promotionState.errorMessage ?? ''),
+                style: TextStyle(
+                  color:
+                      _promotionState.isApplicable ? Colors.green : Colors.red,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
             const Divider(),
             _priceRow(
               'Subtotal',

@@ -12,21 +12,26 @@ class Order {
   final List<OrderItem> items;
   final String currency;
   final DateTime createdAt;
+
   /// Charged delivery for this order (from checkout RPC). Null for legacy rows.
   final double? deliveryFee;
+  final double discountAmount;
   final String? trackingNumber;
   final String? courierName;
   final DateTime? estimatedDeliveryDate;
   final OrderPaymentMethod paymentMethod;
   final OrderPaymentStatus paymentStatus;
   final String? razorpayPaymentId;
+
   /// When the order was marked delivered (return window is 7 days from this).
   final DateTime? deliveredAt;
+
   /// Last instant a return may be filed; set server-side when delivered.
   final DateTime? returnDeadline;
 
   /// `manual_delivery` | `shiprocket_delivery` | null when unset.
   final String? deliveryMethod;
+
   /// Manual partner fulfilment: pending | assigned | packed | out_for_delivery | delivered | failed.
   final String? deliveryStatus;
   final String? deliveryPartnerName;
@@ -47,6 +52,7 @@ class Order {
     required this.currency,
     required this.createdAt,
     this.deliveryFee,
+    this.discountAmount = 0,
     this.trackingNumber,
     this.courierName,
     this.estimatedDeliveryDate,
@@ -70,6 +76,5 @@ class Order {
 
   double get subtotal => items.fold(0.0, (sum, item) => sum + item.lineTotal);
 
-  double get grandTotal => subtotal + (deliveryFee ?? 0);
+  double get grandTotal => subtotal - discountAmount + (deliveryFee ?? 0);
 }
-
