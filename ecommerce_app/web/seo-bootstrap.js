@@ -3,8 +3,8 @@
 
   var SITE = 'https://anjanam.store';
   var DEFAULT = {
-    title: 'ANJANAM — Shop Online in India',
-    description: 'Shop products, digital articles, videos, books, and music on ANJANAM. Secure checkout with Razorpay.',
+    title: 'ANJANAM STORE — Shop Online in India',
+    description: 'Shop products, digital articles, videos, books, and music on ANJANAM STORE. Secure checkout with Razorpay.',
     image: SITE + '/icons/Icon-512.png',
     type: 'website',
   };
@@ -73,7 +73,7 @@
     setMeta('og:image', meta.image, true);
     setMeta('og:url', meta.url, true);
     setMeta('og:type', meta.type || 'website', true);
-    setMeta('og:site_name', 'ANJANAM', true);
+    setMeta('og:site_name', 'ANJANAM STORE', true);
     setMeta('twitter:card', 'summary_large_image');
     setMeta('twitter:title', meta.title);
     setMeta('twitter:description', meta.description);
@@ -113,8 +113,8 @@
           if (!row) return null;
           var price = row.price != null ? row.price + ' ' + (row.currency || 'INR') : '';
           return {
-            title: truncate((row.title || 'Product') + ' — ANJANAM', 70),
-            description: truncate(row.description || ('Shop ' + (row.title || 'this product') + ' on ANJANAM.' + (price ? ' Price: ' + price + '.' : '')), 160),
+            title: truncate((row.title || 'Product') + ' — ANJANAM STORE', 70),
+            description: truncate(row.description || ('Shop ' + (row.title || 'this product') + ' on ANJANAM STORE.' + (price ? ' Price: ' + price + '.' : '')), 160),
             image: firstImage(row.image_urls) || DEFAULT.image,
             url: SITE + '/product/' + encodeURIComponent(row.id),
             type: 'product',
@@ -122,10 +122,10 @@
               '@context': 'https://schema.org',
               '@type': 'Product',
               name: row.title || 'Product',
-              description: row.description || ('Shop ' + (row.title || 'this product') + ' on ANJANAM.'),
+              description: row.description || ('Shop ' + (row.title || 'this product') + ' on ANJANAM STORE.'),
               sku: String(row.id),
               image: Array.isArray(row.image_urls) ? row.image_urls : [],
-              brand: { '@type': 'Brand', name: 'ANJANAM' },
+              brand: { '@type': 'Brand', name: 'ANJANAM STORE' },
               offers: {
                 '@type': 'Offer',
                 url: SITE + '/product/' + encodeURIComponent(row.id),
@@ -149,8 +149,8 @@
           var row = rows && rows[0];
           if (!row) return null;
           return {
-            title: truncate((row.title || 'Video') + ' — ANJANAM', 70),
-            description: truncate(row.description || ('Watch ' + (row.title || 'this video') + ' on ANJANAM.'), 160),
+            title: truncate((row.title || 'Video') + ' — ANJANAM STORE', 70),
+            description: truncate(row.description || ('Watch ' + (row.title || 'this video') + ' on ANJANAM STORE.'), 160),
             image: (row.thumbnail_url && String(row.thumbnail_url).trim()) || DEFAULT.image,
             url: SITE + '/video/' + encodeURIComponent(row.id),
             type: 'video.other',
@@ -167,8 +167,8 @@
         var row = rows && rows[0];
         if (!row || row.is_published === false) return null;
         return {
-          title: truncate((row.title || 'Article') + ' — ANJANAM', 70),
-          description: truncate(row.description || ('Read ' + (row.title || 'this article') + ' on ANJANAM.'), 160),
+          title: truncate((row.title || 'Article') + ' — ANJANAM STORE', 70),
+          description: truncate(row.description || ('Read ' + (row.title || 'this article') + ' on ANJANAM STORE.'), 160),
           image: (row.cover_image_url && String(row.cover_image_url).trim()) || DEFAULT.image,
           url: SITE + '/article/' + encodeURIComponent(row.id),
           type: 'article',

@@ -499,7 +499,11 @@ class AppRouter {
       case '/admin/product-reviews':
       case '/admin/orders':
       case '/admin/users':
+      case '/admin/influencers':
+      case '/admin/promotions':
       case '/admin/inventory':
+      case '/admin/offline-inventory':
+      case '/admin/offline-billing':
       case '/admin/homepage':
       case '/admin/categories':
       case '/admin/notifications':

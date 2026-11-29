@@ -894,6 +894,11 @@ class _OrderDetailsBodyState extends ConsumerState<_OrderDetailsBody> {
                             value: formatRupee(order.subtotal),
                             valueColor: AppColors.priceText,
                           ),
+                          if (order.discountAmount > 0)
+                            _PriceRow(
+                              label: 'Promotion discount',
+                              value: '-${formatRupee(order.discountAmount)}',
+                            ),
                           _PriceRow(
                             label: 'Delivery fee',
                             value: (order.deliveryFee ?? 0) <= 0
@@ -1249,7 +1254,7 @@ class _OrderDetailsBodyState extends ConsumerState<_OrderDetailsBody> {
       return;
     }
     final previewHandle = await prepareInvoicePreview(
-      name: 'ANJANAM-INV-${formatOrderIdDisplay(order.id)}',
+      name: 'ANJANAM-STORE-INV-${formatOrderIdDisplay(order.id)}',
     );
     try {
       final settings = await DocumentSettingsService(
@@ -1266,7 +1271,7 @@ class _OrderDetailsBodyState extends ConsumerState<_OrderDetailsBody> {
       await finalizeInvoicePreview(
         previewHandle,
         bytes,
-        name: 'ANJANAM-INV-${formatOrderIdDisplay(order.id)}',
+        name: 'ANJANAM-STORE-INV-${formatOrderIdDisplay(order.id)}',
       );
     } catch (e, st) {
       debugPrint('Invoice: $e\n$st');

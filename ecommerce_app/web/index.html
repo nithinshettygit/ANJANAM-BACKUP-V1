@@ -19,37 +19,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="ANJANAM — shop products, digital articles, videos, books, and music online in India. Secure Razorpay checkout on web and Android.">
+  <meta name="description" content="ANJANAM STORE — shop products, digital articles, videos, books, and music online in India. Secure Razorpay checkout on web and Android.">
   <meta name="robots" content="index,follow">
-  <meta name="keywords" content="ANJANAM, online shopping, ecommerce India, digital articles, videos, books, music, Razorpay">
+  <meta name="keywords" content="ANJANAM STORE, online shopping, ecommerce India, digital articles, videos, books, music, Razorpay">
   <link rel="canonical" href="https://anjanam.store/">
-  <meta property="og:title" content="ANJANAM — Shop Online in India">
-  <meta property="og:description" content="Discover products, articles, videos, books, and music on ANJANAM. Shop on the web or Android app.">
+  <meta property="og:title" content="ANJANAM STORE — Shop Online in India">
+  <meta property="og:description" content="Discover products, articles, videos, books, and music on ANJANAM STORE. Shop on the web or Android app.">
   <meta property="og:image" content="https://anjanam.store/icons/Icon-512.png">
   <meta property="og:url" content="https://anjanam.store/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ANJANAM">
+  <meta property="og:site_name" content="ANJANAM STORE">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ANJANAM — Shop Online in India">
-  <meta name="twitter:description" content="Discover products, articles, videos, books, and music on ANJANAM.">
+  <meta name="twitter:title" content="ANJANAM STORE — Shop Online in India">
+  <meta name="twitter:description" content="Discover products, articles, videos, books, and music on ANJANAM STORE.">
   <meta name="twitter:image" content="https://anjanam.store/icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ANJANAM">
+  <meta name="apple-mobile-web-app-title" content="ANJANAM STORE">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>ANJANAM — Shop Online in India</title>
+  <title>ANJANAM STORE — Shop Online in India</title>
   <link rel="manifest" href="manifest.json">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "ANJANAM",
+    "name": "ANJANAM STORE",
     "url": "https://anjanam.store",
     "logo": "https://anjanam.store/icons/Icon-512.png",
     "email": "support.anjanam@gmail.com"
@@ -59,7 +59,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "ANJANAM",
+    "name": "ANJANAM STORE",
     "url": "https://anjanam.store",
     "potentialAction": {
       "@type": "SearchAction",
@@ -68,12 +68,29 @@
     }
   }
   </script>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '993891517122515');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
   <!-- Per-route OG tags for /product, /video, /article share links (before Flutter loads). -->
   <script src="seo-bootstrap.js" defer></script>
   <!-- Razorpay Standard Checkout (Flutter web uses checkout.js; see lib/core/payments/razorpay_service_web.dart). -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" crossorigin="anonymous" referrerpolicy="strict-origin-when-cross-origin"></script>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=993891517122515&ev=PageView&noscript=1"
+    alt=""
+  ></noscript>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

@@ -9,9 +9,9 @@ class LocalNotificationService {
   LocalNotificationService._();
 
   static const String _channelId = 'high_importance_channel';
-  static const String _channelName = 'High Importance Notifications';
+  static const String _channelName = 'ANJANAM STORE notifications';
   static const String _channelDescription =
-      'Used for order updates and important alerts.';
+      'Order updates and important alerts from ANJANAM STORE.';
 
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();

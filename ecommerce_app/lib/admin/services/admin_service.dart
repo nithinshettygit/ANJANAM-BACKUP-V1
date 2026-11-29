@@ -323,6 +323,8 @@ class AdminOrderRow {
   /// Delivery fee charged on this order.
   final double deliveryFee;
 
+  final double discountAmount;
+
   /// Payable total: [itemsSubtotal] + [deliveryFee].
   final double totalAmount;
 
@@ -356,6 +358,7 @@ class AdminOrderRow {
     required this.itemsSubtotal,
     required this.deliveryFee,
     required this.totalAmount,
+    this.discountAmount = 0,
     this.paymentMethod = 'razorpay',
     this.paymentStatus = 'pending',
     this.razorpayPaymentId,
@@ -1921,7 +1924,7 @@ class AdminService {
       dynamic query = client
           .from('orders')
           .select(
-            'id, user_id, status, currency, created_at, delivery_fee, customer_email, '
+            'id, user_id, status, currency, created_at, delivery_fee, discount_amount, customer_email, '
             'payment_method, payment_status, razorpay_payment_id, '
             'refund_status, refund_amount, refund_id, delivery_status, shipment_status, delivery_method, shipment_id, '
             'order_kind, original_order_id, invoice_downloaded_at, label_downloaded_at',
@@ -1935,7 +1938,7 @@ class AdminService {
       dynamic query = client
           .from('orders')
           .select(
-            'id, user_id, status, currency, created_at, delivery_fee, '
+            'id, user_id, status, currency, created_at, delivery_fee, discount_amount, '
             'payment_method, payment_status, razorpay_payment_id, '
             'refund_status, refund_amount, refund_id, delivery_status, shipment_status, delivery_method, shipment_id, '
             'order_kind, original_order_id',
@@ -1989,6 +1992,7 @@ class AdminService {
       final oid = row['id'].toString();
       final subtotal = totalsByOrder[oid] ?? 0;
       final delivery = _deliveryFeeFromRow(row);
+      final discount = (row['discount_amount'] as num?)?.toDouble() ?? 0;
       final pm = _orderPaymentMethodRaw(row);
       return AdminOrderRow(
         id: oid,
@@ -2008,7 +2012,8 @@ class AdminService {
             DateTime.now(),
         itemsSubtotal: subtotal,
         deliveryFee: delivery,
-        totalAmount: subtotal + delivery,
+        discountAmount: discount,
+        totalAmount: subtotal - discount + delivery,
         paymentMethod: pm,
         paymentStatus: _orderPaymentStatusRaw(row),
         razorpayPaymentId: _razorpayPaymentIdFromRow(row),
@@ -2174,6 +2179,7 @@ class AdminService {
       final oid = row['id'].toString();
       final subtotal = totalsByOrder[oid] ?? 0;
       final delivery = _deliveryFeeFromRow(row);
+      final discount = (row['discount_amount'] as num?)?.toDouble() ?? 0;
       final pm = _orderPaymentMethodRaw(row);
       return AdminOrderRow(
         id: oid,
@@ -2190,7 +2196,8 @@ class AdminService {
             DateTime.now(),
         itemsSubtotal: subtotal,
         deliveryFee: delivery,
-        totalAmount: subtotal + delivery,
+        discountAmount: discount,
+        totalAmount: subtotal - discount + delivery,
         paymentMethod: pm,
         paymentStatus: _orderPaymentStatusRaw(row),
         razorpayPaymentId: _razorpayPaymentIdFromRow(row),
@@ -2222,7 +2229,7 @@ class AdminService {
       orderData = await client
           .from('orders')
           .select(
-            'id, user_id, status, currency, created_at, delivery_fee, customer_email, '
+            'id, user_id, status, currency, created_at, delivery_fee, discount_amount, customer_email, '
             'shipping_full_name, shipping_phone, shipping_address_line, shipping_city, shipping_postal_code, shipping_state, invoice_name, invoice_address_line, invoice_city, invoice_state, '
             'shipping_name_original, shipping_address_original, shipping_city_original, shipping_state_original, shipping_name_invoice, shipping_address_invoice, shipping_city_invoice, shipping_state_invoice, '
             'tracking_number, courier_name, estimated_delivery_date, '
@@ -2241,7 +2248,7 @@ class AdminService {
         orderData = await client
             .from('orders')
             .select(
-              'id, user_id, status, currency, created_at, delivery_fee, customer_email, '
+              'id, user_id, status, currency, created_at, delivery_fee, discount_amount, customer_email, '
               'shipping_full_name, shipping_phone, shipping_address_line, shipping_city, shipping_postal_code, '
               'payment_method, payment_status, razorpay_payment_id, razorpay_order_id, paid_at, payment_verified_at, '
               'refund_status, refund_amount, refund_id, refund_requested_at, refund_processed_at, '
@@ -2255,7 +2262,7 @@ class AdminService {
           orderData = await client
               .from('orders')
               .select(
-                'id, user_id, status, currency, created_at, delivery_fee, '
+                'id, user_id, status, currency, created_at, delivery_fee, discount_amount, '
                 'shipping_full_name, shipping_phone, shipping_address_line, shipping_city, shipping_postal_code, '
                 'payment_method, payment_status, razorpay_payment_id, razorpay_order_id, paid_at, payment_verified_at, '
                 'refund_status, refund_amount, refund_id, refund_requested_at, refund_processed_at, '
@@ -2334,6 +2341,8 @@ class AdminService {
     final itemsSubtotal =
         items.fold<double>(0, (sum, i) => sum + (i.unitPrice * i.quantity));
     final deliveryFee = _deliveryFeeFromRow(orderMap);
+    final discountAmount =
+        (orderMap['discount_amount'] as num?)?.toDouble() ?? 0;
     final pmRaw = _orderPaymentMethodRaw(orderMap);
     final psRaw = _orderPaymentStatusRaw(orderMap);
     final rzpId = _razorpayPaymentIdFromRow(orderMap);
@@ -2360,7 +2369,8 @@ class AdminService {
           DateTime.now(),
       itemsSubtotal: itemsSubtotal,
       deliveryFee: deliveryFee,
-      totalAmount: itemsSubtotal + deliveryFee,
+      discountAmount: discountAmount,
+      totalAmount: itemsSubtotal - discountAmount + deliveryFee,
       paymentMethod: pmRaw,
       paymentStatus: psRaw,
       razorpayPaymentId: rzpId,

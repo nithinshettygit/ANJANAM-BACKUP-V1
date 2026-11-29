@@ -11,6 +11,7 @@ import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/presentation/utils/user_facing_error_message.dart';
 import 'package:ecommerce_app/presentation/widgets/product_image_carousel.dart';
 import 'package:ecommerce_app/presentation/widgets/product_image_fullscreen_gallery.dart';
+import 'package:ecommerce_app/presentation/widgets/product_description_markdown.dart';
 
 import '../providers/admin_providers.dart';
 import '../services/admin_service.dart';
@@ -266,10 +267,29 @@ class _ProductFormState extends ConsumerState<ProductForm> {
               const SizedBox(height: 10),
               TextFormField(
                 controller: _descriptionCtrl,
-                maxLines: 4,
-                decoration: const InputDecoration(labelText: 'Description'),
+                minLines: 4,
+                maxLines: 10,
+                decoration: const InputDecoration(
+                  labelText: 'Description',
+                  alignLabelWithHint: true,
+                  helperText:
+                      'Markdown: **bold**, *italic*, # headings, - bullets, 1. numbered lists',
+                ),
                 validator: (v) =>
                     v == null || v.trim().isEmpty ? 'Enter description' : null,
+              ),
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: const Text('Preview formatted description'),
+                children: [
+                  ValueListenableBuilder<TextEditingValue>(
+                    valueListenable: _descriptionCtrl,
+                    builder: (context, value, _) => Align(
+                      alignment: Alignment.centerLeft,
+                      child: ProductDescriptionMarkdown(data: value.text),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 10),
               _buildCategoryField(),

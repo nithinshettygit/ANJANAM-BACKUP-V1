@@ -825,7 +825,7 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> {
     }
 
     final previewHandle = await prepareInvoicePreview(
-      name: 'ANJANAM_INVOICES_${_documentDateStamp()}',
+      name: 'ANJANAM_STORE_INVOICES_${_documentDateStamp()}',
     );
 
     setState(() => _documentBatchBusy = true);
@@ -836,7 +836,7 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> {
       await finalizeInvoicePreview(
         previewHandle,
         bytes,
-        name: 'ANJANAM_INVOICES_${_documentDateStamp()}',
+        name: 'ANJANAM_STORE_INVOICES_${_documentDateStamp()}',
       );
       await ref.read(adminServiceProvider).markInvoicesDownloaded(
             rows.map((order) => order.id).toList(),
@@ -868,7 +868,7 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> {
     }
 
     final previewHandle = await prepareShippingLabelPreview(
-      name: 'ANJANAM_LABELS_${_documentDateStamp()}',
+      name: 'ANJANAM_STORE_LABELS_${_documentDateStamp()}',
     );
 
     setState(() => _documentBatchBusy = true);
@@ -879,7 +879,7 @@ class _AdminOrdersPageState extends ConsumerState<AdminOrdersPage> {
       await finalizeShippingLabelPreview(
         previewHandle,
         bytes,
-        name: 'ANJANAM_LABELS_${_documentDateStamp()}',
+        name: 'ANJANAM_STORE_LABELS_${_documentDateStamp()}',
       );
       await ref.read(adminServiceProvider).markLabelsDownloaded(
             rows.map((order) => order.id).toList(),

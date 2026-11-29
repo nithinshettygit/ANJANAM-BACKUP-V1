@@ -148,6 +148,26 @@ class SupabaseCheckoutService extends SupabaseServiceBase
     if (m.contains('variant_not_applicable')) {
       return 'This product does not use options; refresh and try again.';
     }
+    if (m.contains('promotion_invalid') || m.contains('promotion_expired')) {
+      return 'This promotion code is invalid or has expired.';
+    }
+    if (m.contains('promotion_inactive') ||
+        m.contains('promotion_influencer_inactive')) {
+      return 'This promotion is no longer active.';
+    }
+    if (m.contains('promotion_not_started')) {
+      return 'This promotion is not active yet.';
+    }
+    if (m.contains('promotion_usage_limit_reached') ||
+        m.contains('promotion_user_limit_reached')) {
+      return 'This promotion has reached its usage limit.';
+    }
+    if (m.contains('promotion_products_not_applicable')) {
+      return 'This code is not applicable to the products in your cart.';
+    }
+    if (m.contains('promotion_minimum_order_not_met')) {
+      return 'The minimum order value for this promotion was not reached.';
+    }
     final msg = e.message.trim();
     return msg.isNotEmpty ? msg : e.toString();
   }
@@ -209,14 +229,16 @@ class SupabaseCheckoutService extends SupabaseServiceBase
     required String orderCurrency,
     required List<Map<String, dynamic>> itemsPayload,
     required Map<String, dynamic> shippingPayload,
+    String? promotionCode,
   }) async {
     try {
       return await client.rpc(
-        'place_order_checkout',
+        'place_order_checkout_with_promotion',
         params: <String, dynamic>{
           'p_currency': orderCurrency,
           'p_items': itemsPayload,
           'p_shipping': shippingPayload,
+          'p_promotion_code': promotionCode,
         },
       ).then(_parseRpcOrderRow);
     } on PostgrestException catch (e) {
@@ -367,7 +389,14 @@ class SupabaseCheckoutService extends SupabaseServiceBase
     String? buyNowProductId,
     String? buyNowVariantId,
     int buyNowQuantity = 1,
+    String? promotionCode,
   }) async {
+    final normalizedPromotionCode = promotionCode?.trim();
+    final normalizedPromotion =
+        normalizedPromotionCode != null && normalizedPromotionCode.isNotEmpty
+            ? normalizedPromotionCode
+            : null;
+
     final v = shipping.validationError();
     if (v != null) {
       throw ValidationException(v);
@@ -511,12 +540,6 @@ class SupabaseCheckoutService extends SupabaseServiceBase
 
     final orderCurrency = checkoutItems.first.currency;
     final subtotal = checkoutItems.fold<double>(0, (s, e) => s + e.lineTotal);
-    final pricing = await _loadPricingRules();
-    final deliveryModes = await _loadDeliveryModesForItems(checkoutItems);
-    final legacyDelivery = pricing.deliveryForCart(
-      subtotal: subtotal,
-      productModes: deliveryModes,
-    );
 
     final itemsPayload = checkoutItems
         .map(
@@ -533,6 +556,13 @@ class SupabaseCheckoutService extends SupabaseServiceBase
         )
         .toList();
 
+    final pricing = await _loadPricingRules();
+    final deliveryModes = await _loadDeliveryModesForItems(checkoutItems);
+    final legacyDelivery = pricing.deliveryForCart(
+      subtotal: subtotal,
+      productModes: deliveryModes,
+    );
+
     final shippingPayload = shipping.toRpcJson();
 
     Map<String, dynamic> orderRow;
@@ -542,11 +572,17 @@ class SupabaseCheckoutService extends SupabaseServiceBase
         orderCurrency: orderCurrency,
         itemsPayload: itemsPayload,
         shippingPayload: shippingPayload,
+        promotionCode: normalizedPromotion,
       );
       checkoutUsedRpc = true;
     } on PostgrestException catch (e) {
       if (!_isRpcMissingPostgrest(e)) {
         rethrow;
+      }
+      if (normalizedPromotion != null) {
+        throw const RepositoryException(
+          'Promotion checkout is temporarily unavailable. Please try again later.',
+        );
       }
       CheckoutTelemetry.checkoutRpcFailed(
         reason: 'rpc_not_available',
@@ -567,6 +603,11 @@ class SupabaseCheckoutService extends SupabaseServiceBase
       );
     } catch (e) {
       if (_isMissingCheckoutRpcError(e)) {
+        if (normalizedPromotion != null) {
+          throw const RepositoryException(
+            'Promotion checkout is temporarily unavailable. Please try again later.',
+          );
+        }
         CheckoutTelemetry.checkoutRpcFailed(
           reason: 'rpc_not_available',
           detail: e.toString(),
@@ -660,6 +701,8 @@ class SupabaseCheckoutService extends SupabaseServiceBase
       currency: orderCurrency,
       createdAt: createdAt,
       deliveryFee: deliveryFee,
+      discountAmount:
+          (orderRow['checkout_discount_amount'] as num?)?.toDouble() ?? 0,
       paymentMethod: OrderPaymentMethod.razorpay,
       paymentStatus: OrderPaymentStatus.pending,
       returnDeadline: null,

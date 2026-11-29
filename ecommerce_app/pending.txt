@@ -1,0 +1,82 @@
+I’m reviewing the promotion/influencer flow against a production-grade checklist so I can call out what’s still missing rather than just listing obvious items.
+
+## Production-grade gap check
+
+The flow is now usable, but it is still not fully production-grade. The biggest missing pieces are:
+
+### 1) Admin operations are still thin
+- No edit/update action for an existing promotion or influencer
+- No delete/archive flow with confirmation
+- No soft-delete or status-history audit trail
+- No bulk actions for inactive/expired promos
+
+### 2) Data integrity and validation are still incomplete
+- Code uniqueness is enforced at DB level, but there is no stronger validation for:
+  - duplicate active codes
+  - invalid influencer references
+  - invalid product IDs in the applicable-product list
+- No explicit guard against setting a promotion with impossible combinations like:
+  - percentage discount > 100
+  - commission > total order value
+  - valid_from after valid_until
+- No normalization on email/phone format and no dedupe checks for influencers
+
+### 3) Checkout logic still needs hardening
+- Promotions are validated at checkout, but there should be stronger idempotency protection:
+  - prevent duplicate promotion application on repeat submit
+  - prevent race conditions when multiple checkout requests happen simultaneously
+- Need transaction-level checks for order creation + promotion usage recording
+- Need explicit rollback/error handling if attribution insert fails after order creation
+
+### 4) Security and access control still need review
+- Admin-only access is expected, but it should be verified end-to-end in real auth roles
+- No audit log for who created/changed a promotion
+- No rate limiting on code validation endpoint, especially if exposed publicly
+- Need safer handling around database RPC permissions and null/default values
+
+### 5) Business rules still need more coverage
+- No “influencer inactive” enforcement in all user-facing places beyond some checks
+- No expiry warnings / banner in admin UI
+- No promo scheduling or timezone handling beyond basic dates
+- No product/category-level filtering beyond raw product IDs
+- Commission payout tracking is not yet a real accounting system
+
+### 6) UX and operational completeness are still missing
+- No search/filter by code, influencer, status, active/expired
+- No pagination for many promotions/influencers
+- No CSV export or reporting
+- No status badges like “expired soon”, “all usage used”, “inactive”
+- No confirmation/error messaging if a code fails due to real business limits
+
+### 7) Testing is still not production-grade
+- Promotion math tests exist, which is good
+- But you still need:
+  - service-layer tests for Supabase RPC handling
+  - admin UI tests
+  - checkout flow regression tests
+  - concurrency/race-condition tests
+  - invalid-data edge-case tests
+
+### 8) Monitoring and support gaps
+- No logs for promo validation failures and rejected orders
+- No dashboards for:
+  - top-performing promotions
+  - influencer conversion
+  - commission totals
+  - promo misuse attempts
+- No alerting when promotion DB tables or status rules drift
+
+---
+
+## My honest assessment
+
+This is now “feature-complete enough for a working release,” but not yet “production-hardened.”
+
+If I had to rank the most important remaining items, they are:
+1. Edit/delete/audit flows
+2. checkout race-condition and transaction safety
+3. stronger validation + business rule coverage
+4. real auth/role verification
+5. monitoring + reporting
+
+If you want, I can take the next step and produce a strict production checklist for this feature and implement the top 5 highest-priority fixes in order.

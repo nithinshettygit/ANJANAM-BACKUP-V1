@@ -117,7 +117,7 @@ Deno.serve(async (req) => {
 
     const { data: order, error: orderErr } = await supabase
       .from("orders")
-      .select("id, user_id, payment_method, payment_status, currency, delivery_fee, razorpay_order_id")
+      .select("id, user_id, payment_method, payment_status, currency, delivery_fee, discount_amount, razorpay_order_id")
       .eq("id", orderId)
       .single();
     if (orderErr || !order) return json(404, { error: "order_not_found" });
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
     const itemsRes = await supabase.from("order_items").select("unit_price, quantity").eq("order_id", orderId);
     if (itemsRes.error || !itemsRes.data || itemsRes.data.length === 0) return json(400, { error: "order_items_missing" });
     const amountPaise = Math.round(
-      (itemsRes.data.reduce((s, it) => s + Number(it.unit_price ?? 0) * Number(it.quantity ?? 0), 0) + Number(order.delivery_fee ?? 0)) * 100,
+      (itemsRes.data.reduce((s, it) => s + Number(it.unit_price ?? 0) * Number(it.quantity ?? 0), 0) - Number(order.discount_amount ?? 0) + Number(order.delivery_fee ?? 0)) * 100,
     );
 
     const razorpayAuth = basicAuthHeader(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET);

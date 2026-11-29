@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'ANJANAM';
+  String get appTitle => 'ANJANAM STORE';
 
   @override
   String get chooseLanguage => 'भाषा चुनें';
@@ -641,7 +641,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get termsConditions => 'नियम और शर्तें';
 
   @override
-  String get termsSubtitle => 'ANJANAM सेवाओं का उपयोग';
+  String get termsSubtitle => 'ANJANAM STORE सेवाओं का उपयोग';
 
   @override
   String get refundPolicy => 'रिफंड नीति';

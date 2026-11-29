@@ -1128,6 +1128,7 @@ class _AdminOrderDetailsPageState extends ConsumerState<AdminOrderDetailsPage> {
       currency: o.currency,
       createdAt: o.createdAt,
       deliveryFee: o.deliveryFee,
+      discountAmount: o.discountAmount,
       trackingNumber: d.trackingNumber,
       courierName: d.courierName,
       estimatedDeliveryDate: d.estimatedDeliveryDate,
@@ -1220,7 +1221,7 @@ class _AdminOrderDetailsPageState extends ConsumerState<AdminOrderDetailsPage> {
       return;
     }
     final previewHandle = await prepareInvoicePreview(
-      name: 'ANJANAM-INV-${formatOrderIdDisplay(details.order.id)}',
+      name: 'ANJANAM-STORE-INV-${formatOrderIdDisplay(details.order.id)}',
     );
     try {
       final order = _orderEntityForInvoice(details);
@@ -1234,7 +1235,7 @@ class _AdminOrderDetailsPageState extends ConsumerState<AdminOrderDetailsPage> {
       await finalizeInvoicePreview(
         previewHandle,
         bytes,
-        name: 'ANJANAM-INV-${formatOrderIdDisplay(order.id)}',
+        name: 'ANJANAM-STORE-INV-${formatOrderIdDisplay(order.id)}',
       );
     } catch (e, st) {
       debugPrint('Admin invoice: $e\n$st');
@@ -1875,7 +1876,7 @@ class _AdminOrderDetailsPageState extends ConsumerState<AdminOrderDetailsPage> {
                                                         'Clear Shiprocket booking?'),
                                                     content: const Text(
                                                       'Use this only if you already cancelled the shipment '
-                                                      'in Shiprocket (or it was removed) and Anjanam still '
+                                                      'in Shiprocket (or it was removed) and ANJANAM STORE still '
                                                       'shows Shiprocket as the method.\n\n'
                                                       'This clears shipment IDs and lets you choose Manual '
                                                       'delivery or create a new Shiprocket shipment.',

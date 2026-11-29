@@ -61,17 +61,17 @@ String buildUniversalShareMessage(UniversalSharePayload payload) {
     case ShareContentType.product:
       return '$link\n\n'
           '${payload.title}\n'
-          'Check out this product on ANJANAM\n\n'
+          'Check out this product on ANJANAM STORE\n\n'
           '$link';
     case ShareContentType.video:
       return '$link\n\n'
           '${payload.title}\n'
-          'Watch this video on ANJANAM\n\n'
+          'Watch this video on ANJANAM STORE\n\n'
           '$link';
     case ShareContentType.article:
       return '$link\n\n'
           '${payload.title}\n'
-          'Read this article on ANJANAM\n\n'
+          'Read this article on ANJANAM STORE\n\n'
           '$link';
   }
 }

@@ -47,9 +47,9 @@ class StorefrontAnimatedBrandTitle extends StatefulWidget {
 
 class _StorefrontAnimatedBrandTitleState extends State<StorefrontAnimatedBrandTitle>
     with SingleTickerProviderStateMixin {
-  static const _sanskrit = 'अंजनम्';
-  static const _english = 'ANJANAM';
-  static const _kannada = 'ಅಂಜನಂ';
+  static const _sanskrit = 'अंजनम् स्टोर';
+  static const _english = 'ANJANAM STORE';
+  static const _kannada = 'ಅಂಜನಂ ಸ್ಟೋರ್';
   static const _titles = <String>[_sanskrit, _english, _kannada];
 
   static const _dwell = Duration(seconds: 6);
@@ -130,7 +130,7 @@ class _StorefrontAnimatedBrandTitleState extends State<StorefrontAnimatedBrandTi
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Semantics(
-          label: 'ANJANAM',
+          label: 'ANJANAM STORE',
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(logoRadius),

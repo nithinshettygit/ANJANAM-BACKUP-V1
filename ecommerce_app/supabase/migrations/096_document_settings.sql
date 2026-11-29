@@ -1,7 +1,7 @@
 -- Admin-editable invoice and parcel-label settings.
 create table if not exists public.document_settings (
   id smallint primary key default 1 check (id = 1),
-  seller_legal_name text not null default 'Anjanam',
+  seller_legal_name text not null default 'Anjanam Sotore',
   seller_address text not null default 'MUGU,Kasaragod,Kerala,India,671321',
   seller_phone text not null default '+91 81291 07108',
   seller_email text not null default 'support.anjanam@gmail.com',
@@ -12,7 +12,7 @@ create table if not exists public.document_settings (
   sgst_rate numeric(6,3) not null default 0 check (sgst_rate >= 0 and sgst_rate <= 100),
   igst_rate numeric(6,3) not null default 0 check (igst_rate >= 0 and igst_rate <= 100),
   place_of_supply text,
-  label_from_address text not null default 'Anjanam\nAnjanam Warehouse\nMUGU, Kasaragod\nKerala, India 671321\n+91 81291 07108',
+  label_from_address text not null default 'Anjanam Store\nAnjanam Warehouse\nMUGU, Kasaragod\nKerala, India 671321\n+91 81291 07108',
   label_carrier_name text,
   updated_at timestamptz not null default now()
 );

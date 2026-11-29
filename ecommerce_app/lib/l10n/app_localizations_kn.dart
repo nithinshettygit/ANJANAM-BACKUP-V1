@@ -9,7 +9,7 @@ class AppLocalizationsKn extends AppLocalizations {
   AppLocalizationsKn([String locale = 'kn']) : super(locale);
 
   @override
-  String get appTitle => 'ANJANAM';
+  String get appTitle => 'ANJANAM STORE';
 
   @override
   String get chooseLanguage => 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ';
@@ -641,7 +641,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get termsConditions => 'ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು';
 
   @override
-  String get termsSubtitle => 'ANJANAM ಸೇವೆಗಳ ಬಳಕೆ';
+  String get termsSubtitle => 'ANJANAM STORE ಸೇವೆಗಳ ಬಳಕೆ';
 
   @override
   String get refundPolicy => 'ಮರುಪಾವತಿ ನೀತಿ';

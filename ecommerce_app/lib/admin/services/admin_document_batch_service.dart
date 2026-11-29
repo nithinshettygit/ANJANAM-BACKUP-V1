@@ -55,6 +55,7 @@ class AdminDocumentBatchService {
       currency: order.currency,
       createdAt: order.createdAt,
       deliveryFee: order.deliveryFee,
+      discountAmount: order.discountAmount,
       trackingNumber: details.trackingNumber,
       courierName: details.courierName,
       estimatedDeliveryDate: details.estimatedDeliveryDate,

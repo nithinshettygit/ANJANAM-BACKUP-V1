@@ -15,7 +15,7 @@ class SupabaseOrderHistoryService extends SupabaseServiceBase
   SupabaseOrderHistoryService(super.client);
 
   static const _orderSelect =
-      'id, user_id, status, currency, created_at, delivered_at, return_deadline, delivery_fee, '
+      'id, user_id, status, currency, created_at, delivered_at, return_deadline, delivery_fee, discount_amount, '
       'tracking_number, courier_name, estimated_delivery_date, '
       'payment_method, payment_status, razorpay_payment_id, '
       'delivery_method, delivery_status, delivery_partner_name, delivery_partner_phone, shipping_provider, '
@@ -324,27 +324,38 @@ class SupabaseOrderHistoryService extends SupabaseServiceBase
     final line = row['shipping_address_line']?.toString().trim();
     final city = row['shipping_city']?.toString().trim();
     final pin = row['shipping_postal_code']?.toString().trim();
-    final invoiceName = (row['shipping_name_invoice'] ?? row['invoice_name'])?.toString().trim();
+    final invoiceName = (row['shipping_name_invoice'] ?? row['invoice_name'])
+        ?.toString()
+        .trim();
     final invoiceAddressLine =
-      (row['shipping_address_invoice'] ?? row['invoice_address_line'])?.toString().trim();
-    final invoiceCity = (row['shipping_city_invoice'] ?? row['invoice_city'])?.toString().trim();
-    final invoiceState =
-      (row['shipping_state_invoice'] ?? row['invoice_state'])?.toString().trim();
+        (row['shipping_address_invoice'] ?? row['invoice_address_line'])
+            ?.toString()
+            .trim();
+    final invoiceCity = (row['shipping_city_invoice'] ?? row['invoice_city'])
+        ?.toString()
+        .trim();
+    final invoiceState = (row['shipping_state_invoice'] ?? row['invoice_state'])
+        ?.toString()
+        .trim();
     final info = OrderShippingInfo(
       fullName: name != null && name.isNotEmpty ? name : null,
       phone: phone != null && phone.isNotEmpty ? phone : null,
       addressLine: line != null && line.isNotEmpty ? line : null,
       city: city != null && city.isNotEmpty ? city : null,
-        state: row['shipping_state']?.toString().trim().isNotEmpty == true
+      state: row['shipping_state']?.toString().trim().isNotEmpty == true
           ? row['shipping_state'].toString().trim()
           : null,
       postalCode: pin != null && pin.isNotEmpty ? pin : null,
-        invoiceName: invoiceName != null && invoiceName.isNotEmpty ? invoiceName : null,
-        invoiceAddressLine: invoiceAddressLine != null && invoiceAddressLine.isNotEmpty
-          ? invoiceAddressLine
-          : null,
-        invoiceCity: invoiceCity != null && invoiceCity.isNotEmpty ? invoiceCity : null,
-        invoiceState: invoiceState != null && invoiceState.isNotEmpty ? invoiceState : null,
+      invoiceName:
+          invoiceName != null && invoiceName.isNotEmpty ? invoiceName : null,
+      invoiceAddressLine:
+          invoiceAddressLine != null && invoiceAddressLine.isNotEmpty
+              ? invoiceAddressLine
+              : null,
+      invoiceCity:
+          invoiceCity != null && invoiceCity.isNotEmpty ? invoiceCity : null,
+      invoiceState:
+          invoiceState != null && invoiceState.isNotEmpty ? invoiceState : null,
     );
     return info.hasStructuredAddress ? info : null;
   }

@@ -80,7 +80,7 @@ serve(async (req) => {
     const { data: order, error: orderErr } = await supabase
       .from("orders")
       .select(
-        "id, user_id, payment_method, payment_status, razorpay_payment_id, razorpay_order_id, currency, delivery_fee",
+        "id, user_id, payment_method, payment_status, razorpay_payment_id, razorpay_order_id, currency, delivery_fee, discount_amount",
       )
       .eq("id", orderId)
       .single();
@@ -115,7 +115,7 @@ serve(async (req) => {
       subtotal += price * qty;
     }
     const deliveryFee = Number(order.delivery_fee ?? 0);
-    const amountPaise = Math.round((subtotal + deliveryFee) * 100);
+    const amountPaise = Math.round((subtotal - Number(order.discount_amount ?? 0) + deliveryFee) * 100);
     if (!(amountPaise > 0)) return json(400, { error: "invalid_capture_amount" });
 
     const getRes = await fetch(`https://api.razorpay.com/v1/payments/${paymentIdInput}`, {

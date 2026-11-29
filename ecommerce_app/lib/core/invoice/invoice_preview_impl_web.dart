@@ -28,7 +28,7 @@ Future<void> finalizePreview(
     anchor.click();
     anchor.remove();
   } finally {
-    Future<void>.delayed(const Duration(seconds: 2), () {
+    Future<void>.delayed(const Duration(minutes: 1), () {
       html.Url.revokeObjectUrl(url);
     });
   }
@@ -52,7 +52,7 @@ Future<void> downloadPdf(Uint8List pdfBytes, {required String name}) async {
     anchor.click();
   } finally {
     anchor.remove();
-    Future<void>.delayed(const Duration(seconds: 1), () {
+    Future<void>.delayed(const Duration(minutes: 1), () {
       html.Url.revokeObjectUrl(url);
     });
   }

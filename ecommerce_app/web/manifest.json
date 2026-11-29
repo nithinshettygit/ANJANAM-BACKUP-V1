@@ -1,11 +1,11 @@
 {
-    "name": "ANJANAM — Shop Online",
-    "short_name": "ANJANAM",
+    "name": "ANJANAM STORE — Shop Online",
+    "short_name": "ANJANAM STORE",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#fa7800",
-    "description": "Shop products, articles, videos, books, and music on ANJANAM. Indian ecommerce with secure Razorpay checkout.",
+    "description": "Shop products, articles, videos, books, and music on ANJANAM STORE. Indian ecommerce with secure Razorpay checkout.",
     "orientation": "portrait-primary",
     "prefer_related_applications": true,
     "related_applications": [

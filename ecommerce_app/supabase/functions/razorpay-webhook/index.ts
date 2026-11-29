@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
     if (event === "payment.captured") {
       const { data: order, error: orderErr } = await supabase
         .from("orders")
-        .select("id,currency,delivery_fee,razorpay_order_id")
+        .select("id,currency,delivery_fee,discount_amount,razorpay_order_id")
         .eq("id", orderId)
         .maybeSingle();
       if (orderErr || !order) return await failAndMark(404, "order_not_found");
@@ -179,7 +179,7 @@ Deno.serve(async (req) => {
       for (const it of items) {
         subtotal += Number(it.unit_price ?? 0) * Number(it.quantity ?? 0);
       }
-      const expectedPaise = Math.round((subtotal + Number(order.delivery_fee ?? 0)) * 100);
+      const expectedPaise = Math.round((subtotal - Number(order.discount_amount ?? 0) + Number(order.delivery_fee ?? 0)) * 100);
       const payAmount = Number(entity?.amount ?? 0);
       if (!Number.isFinite(payAmount) || payAmount !== expectedPaise) return await failAndMark(409, "amount_mismatch");
       const payCurrency = (entity?.currency ?? "").toString().trim().toUpperCase();

@@ -25,10 +25,10 @@ Future<void> finalizeInvoicePreview(
   await impl.finalizePreview(previewHandle, pdfBytes, name: name);
 }
 
-/// Downloads/previews PDF bytes using the platform's application-level preview & download flow.
+/// Downloads PDF bytes using the platform's save/download flow.
 Future<void> downloadInvoicePdf(
   Uint8List pdfBytes, {
   String name = 'invoice',
 }) async {
-  await previewInvoicePdf(pdfBytes, name: name);
+  await impl.downloadPdf(pdfBytes, name: name);
 }

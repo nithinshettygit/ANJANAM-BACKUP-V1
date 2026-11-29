@@ -91,10 +91,10 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     if (kIsWeb) {
       final video = widget.video;
       WebSeo.updateSharePage(
-        title: '${video.title} — ANJANAM',
+        title: '${video.title} — ANJANAM STORE',
         description: (video.description?.trim().isNotEmpty ?? false)
             ? video.description!.trim()
-            : 'Watch ${video.title} on ANJANAM.',
+            : 'Watch ${video.title} on ANJANAM STORE.',
         path: '/video/${video.id}',
         imageUrl: video.effectiveThumbnailUrl,
         ogType: 'video.other',

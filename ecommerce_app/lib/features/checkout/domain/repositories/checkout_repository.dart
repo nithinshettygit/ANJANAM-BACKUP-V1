@@ -12,6 +12,7 @@ abstract class CheckoutRepository {
     String? buyNowProductId,
     String? buyNowVariantId,
     int buyNowQuantity = 1,
+    String? promotionCode,
   });
 }
 
